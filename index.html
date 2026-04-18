@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOASIS — Design Concepts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FBF8F4;
+      --sand: #F3EDE4;
+      --charcoal: #2D2A26;
+      --charcoal-light: #5C5650;
+      --teal: #4ECDC4;
+      --teal2: #3AB5AC;
+      --teal-soft: #E8F8F6;
+      --gold: #C9A96E;
+      --gold-light: #E8D5B0;
+      --sage: #8FAE8B;
+      --dark-jungle: #1A2F2A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--charcoal);
+      background: white;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 0;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    .page:last-child { page-break-after: auto; }
+
+    @media print {
+      body { margin: 0; }
+      .page { margin: 0; box-shadow: none; }
+    }
+    @media screen {
+      body { background: #e0e0e0; padding: 20px 0; }
+      .page { box-shadow: 0 4px 30px rgba(0,0,0,0.12); margin-bottom: 30px; }
+    }
+
+    /* ===== SHARED ===== */
+    .page-inner {
+      padding: 48px 50px;
+      min-height: 297mm;
+      display: flex;
+      flex-direction: column;
+    }
+    .module-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--charcoal-light);
+      margin-bottom: 6px;
+    }
+    .module-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+    .module-desc {
+      font-size: 12.5px;
+      color: var(--charcoal-light);
+      font-weight: 300;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .flavor-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--charcoal-light);
+      margin-bottom: 8px;
+    }
+
+    /* Browser frame — desktop proportions */
+    .browser {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.1);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    .browser-bar {
+      height: 28px;
+      background: #f5f5f5;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 5px;
+    }
+    .browser-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ddd;
+    }
+    .browser-url {
+      font-size: 8px;
+      color: #999;
+      margin-left: 10px;
+      background: #eee;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+    .browser-body {
+      overflow: hidden;
+    }
+
+    /* =============================== */
+    /* COVER                            */
+    /* =============================== */
+    .cover {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .cover-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+    .cover-sub {
+      font-size: 13px;
+      color: var(--charcoal-light);
+      font-weight: 300;
+      margin-bottom: 48px;
+      letter-spacing: 1px;
+    }
+    .cover-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 48px;
+    }
+    .cover-desc {
+      font-size: 14px;
+      color: var(--charcoal-light);
+      font-weight: 300;
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .cover-desc strong {
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+    .cover-note {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 60px;
+    }
+
+    /* =============================== */
+    /* HOMEPAGE A — Warm & Tropical     */
+    /* =============================== */
+    .home-a {
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+    }
+    .home-a-hero {
+      flex: 1;
+      background: url('hero.jpg') center/cover;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 28px;
+    }
+    .home-a-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(13,27,26,0.7) 0%, rgba(13,27,26,0.3) 60%, transparent 100%);
+    }
+    .home-a-hero > * { position: relative; z-index: 1; }
+    .home-a-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      z-index: 2;
+    }
+    .home-a-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 3px;
+    }
+    .home-a-links { display: flex; gap: 12px; }
+    .home-a-links span { font-size: 8px; color: rgba(255,255,255,0.6); }
+    .home-a-tag {
+      font-size: 7px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .home-a-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      max-width: 260px;
+    }
+    .home-a-sub {
+      font-size: 9px;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
+      margin-bottom: 14px;
+      max-width: 220px;
+    }
+    .home-a-btns { display: flex; gap: 8px; }
+    .home-a-btn {
+      font-size: 8px;
+      padding: 5px 14px;
+      border-radius: 16px;
+      font-weight: 500;
+    }
+    .home-a-btn.primary { background: white; color: var(--dark-jungle); }
+    .home-a-btn.outline { border: 1px solid rgba(255,255,255,0.4); color: white; }
+
+    .home-a-rooms {
+      background: var(--cream);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .home-a-rooms-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--charcoal);
+      min-width: 70px;
+    }
+    .home-a-room {
+      background: white;
+      border-radius: 6px;
+      padding: 6px 10px;
+      border: 1px solid rgba(0,0,0,0.05);
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .home-a-room h4 { font-size: 8px; font-weight: 600; }
+    .home-a-room .price { font-size: 8px; color: var(--gold); font-weight: 600; }
+
+    /* =============================== */
+    /* HOMEPAGE B — Clean & Minimal     */
+    /* =============================== */
+    .home-b {
+      height: 320px;
+      background: #FAFAFA;
+      display: flex;
+      flex-direction: column;
+    }
+    .home-b-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid #eee;
+    }
+    .home-b-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: 2px;
+    }
+    .home-b-hero {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .home-b-hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 24px;
+    }
+    .home-b-heading {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .home-b-sub {
+      font-size: 9px;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .home-b-btn {
+      font-size: 8px;
+      background: #1a1a1a;
+      color: white;
+      padding: 6px 18px;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-block;
+      width: fit-content;
+    }
+    .home-b-hero-img {
+      background: url('venue.jpg') center/cover;
+    }
+    .home-b-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid #eee;
+    }
+    .home-b-feature {
+      text-align: center;
+      padding: 10px 8px;
+      border-right: 1px solid #eee;
+    }
+    .home-b-feature:last-child { border-right: none; }
+    .home-b-feature-icon { font-size: 16px; margin-bottom: 3px; }
+    .home-b-feature h4 { font-size: 7.5px; font-weight: 600; color: #1a1a1a; }
+    .home-b-feature p { font-size: 6.5px; color: #aaa; }
+
+    /* =============================== */
+    /* BOOKING A — Warm                 */
+    /* =============================== */
+    .book-a {
+      height: 340px;
+      background: var(--cream);
+      display: flex;
+    }
+    .book-a-sidebar {
+      width: 45%;
+      background: url('venue.jpg') center/cover;
+      position: relative;
+    }
+    .book-a-sidebar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13,27,26,0.2) 0%, rgba(13,27,26,0.6) 100%);
+    }
+    .book-a-sidebar-text {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 1;
+    }
+    .book-a-sidebar-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+    }
+    .book-a-sidebar-text p {
+      font-size: 7px;
+      color: rgba(255,255,255,0.6);
+    }
+    .book-a-main {
+      flex: 1;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-a-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 14px;
+    }
+    .book-a-step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 600;
+    }
+    .book-a-step-dot.active { background: var(--teal); color: white; }
+    .book-a-step-dot.done { background: var(--gold); color: white; font-size: 7px; }
+    .book-a-step-dot.future { background: var(--sand); color: var(--charcoal-light); }
+    .book-a-step-line { width: 20px; height: 1.5px; background: var(--sand); }
+    .book-a-step-line.done { background: var(--gold); }
+    .book-a-room-pick {
+      background: white;
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid rgba(0,0,0,0.05);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .book-a-room-pick.selected {
+      border: 1.5px solid var(--teal);
+      background: var(--teal-soft);
+    }
+    .book-a-room-pick h4 { font-size: 9px; font-weight: 600; }
+    .book-a-room-pick .meta { font-size: 7px; color: var(--charcoal-light); }
+    .book-a-room-pick .price { font-size: 10px; color: var(--gold); font-weight: 600; }
+    .book-a-total {
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      margin-top: auto;
+    }
+    .book-a-total .amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .book-a-total .detail { font-size: 7.5px; color: var(--charcoal-light); }
+    .book-a-btn {
+      font-size: 8px;
+      background: var(--teal);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 16px;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* =============================== */
+    /* BOOKING B — Minimal              */
+    /* =============================== */
+    .book-b {
+      height: 340px;
+      background: #FAFAFA;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-b-progress { display: flex; gap: 4px; margin-bottom: 14px; }
+    .book-b-progress-bar { flex: 1; height: 3px; border-radius: 2px; background: #eee; }
+    .book-b-progress-bar.active { background: #1a1a1a; }
+    .book-b h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+    }
+    .book-b-sub { font-size: 8px; color: #999; margin-bottom: 12px; }
+    .book-b-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .book-b-room-opt {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .book-b-room-opt.selected { border-color: #1a1a1a; background: #f5f5f5; }
+    .book-b-room-opt h4 { font-size: 9px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+    .book-b-room-opt .meta { font-size: 7px; color: #aaa; margin-bottom: 4px; }
+    .book-b-room-opt .price { font-size: 10px; font-weight: 700; color: #1a1a1a; }
+    .book-b-summary {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: auto;
+    }
+    .book-b-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      padding: 3px 0;
+      color: #666;
+    }
+    .book-b-summary-row.total {
+      border-top: 1px solid #eee;
+      margin-top: 4px;
+      padding-top: 6px;
+      font-weight: 700;
+      font-size: 10px;
+      color: #1a1a1a;
+    }
+    .book-b-btn {
+      width: 100%;
+      text-align: center;
+      font-size: 9px;
+      background: #1a1a1a;
+      color: white;
+      padding: 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* =============================== */
+    /* RETREATS A — Warm                */
+    /* =============================== */
+    .ret-a {
+      height: 340px;
+      background: var(--sand);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .ret-a-header { margin-bottom: 10px; }
+    .ret-a-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .ret-a-header p { font-size: 8px; color: var(--charcoal-light); }
+    .ret-a-cards { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .ret-a-card {
+      background: white;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.05);
+      display: flex;
+      overflow: hidden;
+      flex: 1;
+    }
+    .ret-a-card-img {
+      width: 80px;
+      background: url('yoga.jpg') center/cover;
+      flex-shrink: 0;
+    }
+    .ret-a-card-img.wellness { background-image: url('wellness.jpg'); }
+    .ret-a-card-body {
+      padding: 10px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .ret-a-tags { display: flex; gap: 4px; margin-bottom: 4px; }
+    .ret-a-tag {
+      font-size: 6.5px;
+      font-weight: 500;
+      background: var(--teal-soft);
+      color: var(--teal2);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+    .ret-a-card-body h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .ret-a-card-body .meta { font-size: 7px; color: var(--charcoal-light); margin-bottom: 4px; }
+    .ret-a-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .ret-a-card-footer .price { font-size: 12px; font-weight: 700; color: var(--gold); }
+    .ret-a-card-footer .price span { font-size: 7px; font-weight: 400; color: var(--charcoal-light); }
+    .ret-a-card-footer .spots {
+      font-size: 7px; font-weight: 500; color: var(--teal2);
+      background: var(--teal-soft); padding: 2px 8px; border-radius: 8px;
+    }
+    .ret-a-card-footer .cta-small {
+      font-size: 7px; background: var(--teal); color: white;
+      padding: 3px 10px; border-radius: 12px; font-weight: 500;
+    }
+
+    /* =============================== */
+    /* RETREATS B — Minimal             */
+    /* =============================== */
+    .ret-b {
+      height: 340px;
+      background: #FAFAFA;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .ret-b h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+    .ret-b-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .ret-b-card {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .ret-b-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+    .ret-b-card h4 { font-size: 10px; font-weight: 700; color: #1a1a1a; }
+    .ret-b-card .price { font-size: 11px; font-weight: 700; color: #1a1a1a; }
+    .ret-b-card .date-badge {
+      font-size: 7px; background: #f0f0f0; padding: 2px 8px;
+      border-radius: 4px; color: #666; margin-top: 2px; display: inline-block;
+    }
+    .ret-b-card .desc { font-size: 7.5px; color: #888; line-height: 1.5; }
+    .ret-b-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .ret-b-card .tags-row { display: flex; gap: 4px; }
+    .ret-b-card .tag-sm { font-size: 6.5px; background: #f5f5f5; color: #999; padding: 2px 6px; border-radius: 3px; }
+    .ret-b-card .book-link { font-size: 8px; color: #1a1a1a; font-weight: 600; text-decoration: underline; }
+
+    /* =============================== */
+    /* HOST A — Warm                    */
+    /* =============================== */
+    .host-a {
+      height: 340px;
+      display: flex;
+    }
+    .host-a-left {
+      width: 45%;
+      background: url('yoga.jpg') center/cover;
+      position: relative;
+    }
+    .host-a-left::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13,27,26,0.15) 0%, rgba(13,27,26,0.65) 100%);
+    }
+    .host-a-left-text {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 1;
+    }
+    .host-a-left-text .tag {
+      font-size: 7px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 4px;
+    }
+    .host-a-left-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; font-weight: 600; color: white; margin-bottom: 4px;
+    }
+    .host-a-left-text p { font-size: 7.5px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+    .host-a-right {
+      flex: 1;
+      background: var(--cream);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .host-a-benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .host-a-benefit {
+      background: white;
+      border-radius: 6px;
+      padding: 8px;
+      border: 1px solid rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .host-a-benefit-icon { font-size: 14px; }
+    .host-a-benefit h4 { font-size: 7.5px; font-weight: 600; }
+    .host-a-benefit p { font-size: 6px; color: var(--charcoal-light); }
+    .host-a-form {
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .host-a-form h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 600; margin-bottom: 8px;
+    }
+    .host-a-form-input {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 7.5px;
+      color: #999;
+      margin-bottom: 5px;
+    }
+    .host-a-form-btn {
+      font-size: 8px; background: var(--teal); color: white;
+      padding: 5px 16px; border-radius: 16px; font-weight: 500;
+      margin-top: auto; text-align: center;
+    }
+
+    /* =============================== */
+    /* HOST B — Minimal                 */
+    /* =============================== */
+    .host-b {
+      height: 340px;
+      background: #FAFAFA;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px;
+    }
+    .host-b h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px;
+    }
+    .host-b > p { font-size: 8px; color: #999; margin-bottom: 12px; }
+    .host-b-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .host-b-step {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 8px;
+    }
+    .host-b-step-num { font-size: 14px; font-weight: 700; color: #e0e0e0; }
+    .host-b-step h4 { font-size: 7.5px; font-weight: 700; color: #1a1a1a; margin-bottom: 1px; }
+    .host-b-step p { font-size: 6.5px; color: #aaa; line-height: 1.4; }
+    .host-b-form {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .host-b-form h4 { font-size: 10px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a; }
+    .host-b-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 5px; }
+    .host-b-form-input {
+      background: #FAFAFA; border: 1px solid #e5e5e5; border-radius: 4px;
+      padding: 6px 8px; font-size: 7.5px; color: #999;
+    }
+    .host-b-form-input.full { grid-column: span 2; }
+    .host-b-form-btn {
+      font-size: 8px; background: #1a1a1a; color: white;
+      padding: 6px 18px; border-radius: 4px; font-weight: 600;
+      margin-top: auto; text-align: center;
+    }
+
+    /* =============================== */
+    /* ADMIN A — Warm dark              */
+    /* =============================== */
+    .admin-a {
+      height: 340px;
+      background: var(--dark-jungle);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-a-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .admin-a-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px; font-weight: 600; color: white;
+    }
+    .admin-a-header .refresh {
+      font-size: 7px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 3px 8px; border-radius: 4px; color: rgba(255,255,255,0.5);
+    }
+    .admin-a-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .admin-a-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .admin-a-stat .val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 700; color: var(--teal);
+    }
+    .admin-a-stat .val.gold { color: var(--gold); }
+    .admin-a-stat .lbl {
+      font-size: 6.5px; color: rgba(255,255,255,0.4);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px;
+    }
+    .admin-a-table {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .admin-a-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.3fr 1fr 0.9fr 0.6fr 0.7fr;
+      padding: 7px 12px;
+      font-size: 7.5px;
+      color: rgba(255,255,255,0.7);
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .admin-a-row.head {
+      font-size: 6.5px; font-weight: 600;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .admin-a-row .ref { font-family: monospace; color: var(--teal); font-size: 7px; }
+    .admin-a-row .email-sm { font-size: 6px; color: rgba(255,255,255,0.3); display: block; }
+    .badge-sm {
+      display: inline-block; padding: 2px 7px;
+      border-radius: 6px; font-size: 6.5px; font-weight: 500;
+    }
+    .badge-confirmed { background: rgba(78,205,196,0.12); color: var(--teal); }
+    .badge-pending { background: rgba(201,169,110,0.12); color: var(--gold); }
+
+    /* =============================== */
+    /* ADMIN B — Minimal light          */
+    /* =============================== */
+    .admin-b {
+      height: 340px;
+      background: #FAFAFA;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-b-header {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 10px;
+    }
+    .admin-b-header h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 700; color: #1a1a1a;
+    }
+    .admin-b-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 8px; margin-bottom: 10px;
+    }
+    .admin-b-stat {
+      background: white; border: 1px solid #eee;
+      border-radius: 6px; padding: 10px 8px; text-align: center;
+    }
+    .admin-b-stat .val { font-size: 17px; font-weight: 700; color: #1a1a1a; }
+    .admin-b-stat .lbl {
+      font-size: 6.5px; color: #bbb;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .admin-b-table {
+      background: white; border: 1px solid #eee;
+      border-radius: 8px; overflow: hidden; flex: 1;
+    }
+    .admin-b-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.3fr 1fr 0.9fr 0.6fr 0.7fr;
+      padding: 7px 12px;
+      font-size: 7.5px;
+      color: #555;
+      align-items: center;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .admin-b-row.head {
+      font-size: 6.5px; font-weight: 600; color: #bbb;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      border-bottom: 1px solid #eee;
+    }
+    .admin-b-row .ref { font-family: monospace; color: #1a1a1a; font-size: 7px; font-weight: 600; }
+    .admin-b-row .email-sm { font-size: 6px; color: #bbb; display: block; }
+    .badge-confirmed-b { background: #e8f8f6; color: #2a9d8f; }
+    .badge-pending-b { background: #fff3e0; color: #e89b3f; }
+
+    /* =============================== */
+    /* CLOSING                          */
+    /* =============================== */
+    .closing {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .closing h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 600; color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+    .closing p {
+      font-size: 14px; color: var(--charcoal-light); font-weight: 300;
+      max-width: 380px; line-height: 1.8; margin-bottom: 8px;
+    }
+    .closing-bullets {
+      list-style: none; margin: 24px 0; text-align: left;
+    }
+    .closing-bullets li {
+      font-size: 13px; color: var(--charcoal);
+      padding: 6px 0; display: flex; align-items: center; gap: 10px;
+    }
+    .closing-bullets li .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal); flex-shrink: 0;
+    }
+    .closing-note { font-size: 11px; color: #bbb; margin-top: 48px; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== COVER ========== -->
+  <section class="page cover">
+    <div class="cover-wordmark">VOASIS</div>
+    <div class="cover-sub">Design Concepts</div>
+    <div class="cover-divider"></div>
+    <p class="cover-desc">
+      A look at what a <strong>custom digital platform</strong> could do for VOASIS &mdash; making it easier to manage bookings, showcase retreats, attract instructors, and scale the business.
+    </p>
+    <p class="cover-desc">
+      Two design directions per module.<br>Pick what feels right, mix and match, or go a completely different way.
+    </p>
+    <div class="cover-note">Prepared by Christian Soglo &bull; 2026</div>
+  </section>
+
+  <!-- ========== HOMEPAGE ========== -->
+  <section class="page" style="background: var(--cream);">
+    <div class="page-inner">
+      <div class="module-label">Module 1</div>
+      <div class="module-title">Homepage &amp; Landing</div>
+      <div class="module-desc">The first thing guests see. Sets the tone and makes it easy to explore rooms, retreats, and book a stay.</div>
+
+      <div class="flavor-label">A &mdash; Warm &amp; Tropical</div>
+      <div class="browser" style="margin-bottom: 24px;">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co</div>
+        </div>
+        <div class="browser-body">
+          <div class="home-a">
+            <div class="home-a-hero">
+              <div class="home-a-nav">
+                <div class="home-a-logo">VOASIS</div>
+                <div class="home-a-links">
+                  <span>Rooms</span><span>Retreats</span><span>Host</span><span>Book</span>
+                </div>
+              </div>
+              <div class="home-a-tag">Private Island &bull; Thailand</div>
+              <div class="home-a-heading">A Breathtaking Valley in the Ocean</div>
+              <div class="home-a-sub">Yoga, stillness, and natural beauty on a secluded Thai island. Your sanctuary is waiting.</div>
+              <div class="home-a-btns">
+                <div class="home-a-btn primary">Book Your Stay</div>
+                <div class="home-a-btn outline">Explore Rooms</div>
+              </div>
+            </div>
+            <div class="home-a-rooms">
+              <div class="home-a-rooms-label">Rooms</div>
+              <div class="home-a-room"><h4>Ocean Villa</h4><div class="price">&#3647;4,500</div></div>
+              <div class="home-a-room"><h4>Garden Bungalow</h4><div class="price">&#3647;3,200</div></div>
+              <div class="home-a-room"><h4>Treetop Suite</h4><div class="price">&#3647;6,800</div></div>
+              <div class="home-a-room"><h4>Shared Room</h4><div class="price">&#3647;1,200</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flavor-label">B &mdash; Clean &amp; Minimal</div>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co</div>
+        </div>
+        <div class="browser-body">
+          <div class="home-b">
+            <div class="home-b-nav">
+              <div class="home-b-logo">VOASIS</div>
+              <div style="display:flex;gap:12px;">
+                <span style="font-size:8px;color:#999;">Rooms</span>
+                <span style="font-size:8px;color:#999;">Retreats</span>
+                <span style="font-size:8px;color:#999;">Host</span>
+                <span style="font-size:8px;background:#1a1a1a;color:white;padding:3px 10px;border-radius:4px;">Book</span>
+              </div>
+            </div>
+            <div class="home-b-hero">
+              <div class="home-b-hero-text">
+                <div class="home-b-heading">Your sanctuary awaits</div>
+                <div class="home-b-sub">A private island retreat in Thailand. Yoga, nature, and deep rest. Book your room or join a retreat.</div>
+                <div class="home-b-btn">Book Your Stay</div>
+              </div>
+              <div class="home-b-hero-img"></div>
+            </div>
+            <div class="home-b-features">
+              <div class="home-b-feature"><div class="home-b-feature-icon">&#x1F3DD;</div><h4>Private Island</h4><p>Secluded Thai paradise</p></div>
+              <div class="home-b-feature"><div class="home-b-feature-icon">&#x1F9D8;</div><h4>Daily Yoga</h4><p>Morning &amp; evening</p></div>
+              <div class="home-b-feature"><div class="home-b-feature-icon">&#x1F37D;</div><h4>All Inclusive</h4><p>Meals &amp; activities</p></div>
+              <div class="home-b-feature"><div class="home-b-feature-icon">&#x1F30A;</div><h4>4 Room Types</h4><p>From &#3647;1,200/night</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING ========== -->
+  <section class="page" style="background: var(--cream);">
+    <div class="page-inner">
+      <div class="module-label">Module 2</div>
+      <div class="module-title">Booking Flow</div>
+      <div class="module-desc">Guests pick a room, choose dates, enter their details, and confirm &mdash; all in one smooth flow. Automatic confirmation emails to guests and notifications to you.</div>
+
+      <div class="flavor-label">A &mdash; Warm &amp; Tropical</div>
+      <div class="browser" style="margin-bottom: 24px;">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/book</div>
+        </div>
+        <div class="browser-body">
+          <div class="book-a">
+            <div class="book-a-sidebar">
+              <div class="book-a-sidebar-text">
+                <h3>Book Your Stay</h3>
+                <p>Find your perfect room on the island</p>
+              </div>
+            </div>
+            <div class="book-a-main">
+              <div class="book-a-steps">
+                <div class="book-a-step-dot done">&#10003;</div>
+                <div class="book-a-step-line done"></div>
+                <div class="book-a-step-dot active">2</div>
+                <div class="book-a-step-line"></div>
+                <div class="book-a-step-dot future">3</div>
+                <div class="book-a-step-line"></div>
+                <div class="book-a-step-dot future">4</div>
+              </div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;margin-bottom:10px;">Select your dates</div>
+              <div class="book-a-room-pick selected">
+                <div><h4>Garden Bungalow</h4><div class="meta">35 sqm &bull; 2 guests &bull; Queen bed</div></div>
+                <div class="price">&#3647;3,200</div>
+              </div>
+              <div class="book-a-room-pick">
+                <div><h4 style="font-size:8px;color:#999;">Check-in</h4></div>
+                <div style="font-size:8px;">May 15, 2026</div>
+              </div>
+              <div class="book-a-room-pick">
+                <div><h4 style="font-size:8px;color:#999;">Check-out</h4></div>
+                <div style="font-size:8px;">May 22, 2026</div>
+              </div>
+              <div class="book-a-total">
+                <div class="detail">7 nights &times; &#3647;3,200</div>
+                <div class="amount">&#3647;22,400</div>
+              </div>
+              <div class="book-a-btn">Continue</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flavor-label">B &mdash; Clean &amp; Minimal</div>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/book</div>
+        </div>
+        <div class="browser-body">
+          <div class="book-b">
+            <div class="book-b-progress">
+              <div class="book-b-progress-bar active"></div>
+              <div class="book-b-progress-bar active"></div>
+              <div class="book-b-progress-bar"></div>
+              <div class="book-b-progress-bar"></div>
+            </div>
+            <h3>Select your room</h3>
+            <div class="book-b-sub">Step 1 of 4</div>
+            <div class="book-b-grid">
+              <div class="book-b-room-opt">
+                <h4>Ocean Villa</h4>
+                <div class="meta">45 sqm &bull; King bed</div>
+                <div class="price">&#3647;4,500</div>
+              </div>
+              <div class="book-b-room-opt selected">
+                <h4>Garden Bungalow</h4>
+                <div class="meta">35 sqm &bull; Queen bed</div>
+                <div class="price">&#3647;3,200</div>
+              </div>
+              <div class="book-b-room-opt">
+                <h4>Treetop Suite</h4>
+                <div class="meta">65 sqm &bull; Premium</div>
+                <div class="price">&#3647;6,800</div>
+              </div>
+              <div class="book-b-room-opt">
+                <h4>Shared Room</h4>
+                <div class="meta">Shared &bull; Single</div>
+                <div class="price">&#3647;1,200</div>
+              </div>
+            </div>
+            <div class="book-b-summary">
+              <div class="book-b-summary-row"><span>Garden Bungalow</span><span>&#3647;3,200/night</span></div>
+              <div class="book-b-summary-row"><span>7 nights</span><span></span></div>
+              <div class="book-b-summary-row total"><span>Total</span><span>&#3647;22,400</span></div>
+            </div>
+            <div class="book-b-btn">Continue to dates</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RETREATS ========== -->
+  <section class="page" style="background: var(--cream);">
+    <div class="page-inner">
+      <div class="module-label">Module 3</div>
+      <div class="module-title">Retreats</div>
+      <div class="module-desc">A dedicated section where guests browse upcoming retreats, see what's included, and reserve their spot. Retreats fill multiple rooms at once &mdash; a powerful way to grow.</div>
+
+      <div class="flavor-label">A &mdash; Warm &amp; Tropical</div>
+      <div class="browser" style="margin-bottom: 24px;">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/retreats</div>
+        </div>
+        <div class="browser-body">
+          <div class="ret-a">
+            <div class="ret-a-header">
+              <h3>Upcoming Retreats</h3>
+              <p>Transform on the island</p>
+            </div>
+            <div class="ret-a-cards">
+              <div class="ret-a-card">
+                <div class="ret-a-card-img"></div>
+                <div class="ret-a-card-body">
+                  <div class="ret-a-tags"><span class="ret-a-tag">Yoga</span><span class="ret-a-tag">Meditation</span></div>
+                  <h4>Sunrise Yoga Intensive</h4>
+                  <div class="meta">May 15&ndash;22 &bull; 7 nights &bull; Max 12</div>
+                  <div class="ret-a-card-footer">
+                    <div class="price">&#3647;28,000 <span>/person</span></div>
+                    <span class="spots">5 spots left</span>
+                    <span class="cta-small">Reserve</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ret-a-card">
+                <div class="ret-a-card-img wellness"></div>
+                <div class="ret-a-card-body">
+                  <div class="ret-a-tags"><span class="ret-a-tag">Silence</span><span class="ret-a-tag">Meditation</span></div>
+                  <h4>Silent Meditation Retreat</h4>
+                  <div class="meta">Jun 5&ndash;10 &bull; 5 nights &bull; Max 8</div>
+                  <div class="ret-a-card-footer">
+                    <div class="price">&#3647;22,000 <span>/person</span></div>
+                    <span class="cta-small">Reserve</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ret-a-card">
+                <div class="ret-a-card-img"></div>
+                <div class="ret-a-card-body">
+                  <div class="ret-a-tags"><span class="ret-a-tag">Detox</span><span class="ret-a-tag">Wellness</span></div>
+                  <h4>Island Detox &amp; Reset</h4>
+                  <div class="meta">Jul 1&ndash;5 &bull; 4 nights &bull; Max 10</div>
+                  <div class="ret-a-card-footer">
+                    <div class="price">&#3647;18,000 <span>/person</span></div>
+                    <span class="spots">3 spots left</span>
+                    <span class="cta-small">Reserve</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flavor-label">B &mdash; Clean &amp; Minimal</div>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/retreats</div>
+        </div>
+        <div class="browser-body">
+          <div class="ret-b">
+            <h3>Retreats</h3>
+            <div class="ret-b-list">
+              <div class="ret-b-card">
+                <div class="ret-b-card-top">
+                  <div><h4>Sunrise Yoga Intensive</h4><span class="date-badge">May 15&ndash;22 &bull; 7 nights</span></div>
+                  <div class="price">&#3647;28,000</div>
+                </div>
+                <div class="desc">7 transformative days of morning practice. Includes accommodation, meals, and daily sessions.</div>
+                <div class="ret-b-card-bottom">
+                  <div class="tags-row"><span class="tag-sm">Yoga</span><span class="tag-sm">Meditation</span><span class="tag-sm">Breathwork</span></div>
+                  <span class="book-link">Book &rarr;</span>
+                </div>
+              </div>
+              <div class="ret-b-card">
+                <div class="ret-b-card-top">
+                  <div><h4>Silent Meditation Retreat</h4><span class="date-badge">Jun 5&ndash;10 &bull; 5 nights</span></div>
+                  <div class="price">&#3647;22,000</div>
+                </div>
+                <div class="desc">5 days of deep inner stillness guided by a master teacher. Noble silence throughout.</div>
+                <div class="ret-b-card-bottom">
+                  <div class="tags-row"><span class="tag-sm">Meditation</span><span class="tag-sm">Silence</span></div>
+                  <span class="book-link">Book &rarr;</span>
+                </div>
+              </div>
+              <div class="ret-b-card">
+                <div class="ret-b-card-top">
+                  <div><h4>Island Detox &amp; Reset</h4><span class="date-badge">Jul 1&ndash;5 &bull; 4 nights</span></div>
+                  <div class="price">&#3647;18,000</div>
+                </div>
+                <div class="desc">A reset for body and mind. Plant-based meals, ocean swims, and guided movement.</div>
+                <div class="ret-b-card-bottom">
+                  <div class="tags-row"><span class="tag-sm">Detox</span><span class="tag-sm">Wellness</span></div>
+                  <span class="book-link">Book &rarr;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INSTRUCTOR PORTAL ========== -->
+  <section class="page" style="background: var(--cream);">
+    <div class="page-inner">
+      <div class="module-label">Module 4</div>
+      <div class="module-title">Instructor Portal</div>
+      <div class="module-desc">A page where yoga, wellness, and mindfulness instructors can learn about hosting retreats at VOASIS and apply directly. They bring their community, you provide the venue.</div>
+
+      <div class="flavor-label">A &mdash; Warm &amp; Tropical</div>
+      <div class="browser" style="margin-bottom: 24px;">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/host</div>
+        </div>
+        <div class="browser-body">
+          <div class="host-a">
+            <div class="host-a-left">
+              <div class="host-a-left-text">
+                <div class="tag">For Instructors</div>
+                <h3>Host your dream retreat</h3>
+                <p>You bring the vision and your community. We handle venue, meals, bookings, and logistics.</p>
+              </div>
+            </div>
+            <div class="host-a-right">
+              <div class="host-a-benefits">
+                <div class="host-a-benefit"><div class="host-a-benefit-icon">&#x1F3DD;</div><div><h4>Private island venue</h4></div></div>
+                <div class="host-a-benefit"><div class="host-a-benefit-icon">&#x1F37D;</div><div><h4>Meals &amp; rooms included</h4></div></div>
+                <div class="host-a-benefit"><div class="host-a-benefit-icon">&#x1F4F1;</div><div><h4>Built-in booking tech</h4></div></div>
+                <div class="host-a-benefit"><div class="host-a-benefit-icon">&#x1F4B0;</div><div><h4>Fair revenue model</h4></div></div>
+              </div>
+              <div class="host-a-form">
+                <h4>Apply to host a retreat</h4>
+                <div class="host-a-form-input">Your name</div>
+                <div class="host-a-form-input">Email</div>
+                <div class="host-a-form-input">What do you teach?</div>
+                <div class="host-a-form-input" style="height:40px;">Tell us about your retreat idea...</div>
+                <div class="host-a-form-btn">Submit Application</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flavor-label">B &mdash; Clean &amp; Minimal</div>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/host</div>
+        </div>
+        <div class="browser-body">
+          <div class="host-b">
+            <h3>Host a retreat</h3>
+            <p>You teach. We handle venue, meals, bookings, and tech.</p>
+            <div class="host-b-steps">
+              <div class="host-b-step"><div class="host-b-step-num">01</div><h4>Apply</h4><p>Share your vision</p></div>
+              <div class="host-b-step"><div class="host-b-step-num">02</div><h4>Plan together</h4><p>Co-design the retreat</p></div>
+              <div class="host-b-step"><div class="host-b-step-num">03</div><h4>We build your page</h4><p>Booking &amp; payments</p></div>
+              <div class="host-b-step"><div class="host-b-step-num">04</div><h4>You teach, we host</h4><p>Show up and lead</p></div>
+            </div>
+            <div class="host-b-form">
+              <h4>Apply now</h4>
+              <div class="host-b-form-row">
+                <div class="host-b-form-input">Full name</div>
+                <div class="host-b-form-input">Email</div>
+              </div>
+              <div class="host-b-form-input full" style="margin-bottom:5px;">What do you teach?</div>
+              <div class="host-b-form-input full" style="height:36px;margin-bottom:5px;">Tell us about your retreat idea...</div>
+              <div class="host-b-form-input full">Preferred dates (optional)</div>
+              <div class="host-b-form-btn">Submit Application</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ADMIN DASHBOARD ========== -->
+  <section class="page" style="background: var(--cream);">
+    <div class="page-inner">
+      <div class="module-label">Module 5</div>
+      <div class="module-title">Admin Dashboard</div>
+      <div class="module-desc">A private dashboard where you see all bookings, revenue, and upcoming arrivals. No spreadsheets, no back-and-forth &mdash; just one screen.</div>
+
+      <div class="flavor-label">A &mdash; Dark &amp; Rich</div>
+      <div class="browser" style="margin-bottom: 24px;">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/admin</div>
+        </div>
+        <div class="browser-body">
+          <div class="admin-a">
+            <div class="admin-a-header">
+              <h3>Dashboard</h3>
+              <div class="refresh">Auto-refresh 30s</div>
+            </div>
+            <div class="admin-a-stats">
+              <div class="admin-a-stat"><div class="val">24</div><div class="lbl">Total Bookings</div></div>
+              <div class="admin-a-stat"><div class="val gold">&#3647;186,400</div><div class="lbl">Revenue</div></div>
+              <div class="admin-a-stat"><div class="val">3</div><div class="lbl">Pending</div></div>
+              <div class="admin-a-stat"><div class="val">2</div><div class="lbl">Arrivals Today</div></div>
+            </div>
+            <div class="admin-a-table">
+              <div class="admin-a-row head"><div>Ref</div><div>Guest</div><div>Room</div><div>Dates</div><div>Total</div><div>Status</div></div>
+              <div class="admin-a-row"><div class="ref">VOA-7X2K</div><div>Emma Chen<span class="email-sm">emma@email.com</span></div><div>Ocean Villa</div><div>May 15&ndash;22</div><div>&#3647;31,500</div><div><span class="badge-sm badge-confirmed">Confirmed</span></div></div>
+              <div class="admin-a-row"><div class="ref">VOA-9M3P</div><div>Marcus Weber<span class="email-sm">m.weber@mail.de</span></div><div>Treetop Suite</div><div>May 18&ndash;25</div><div>&#3647;47,600</div><div><span class="badge-sm badge-confirmed">Confirmed</span></div></div>
+              <div class="admin-a-row"><div class="ref">VOA-4R8L</div><div>Yuki Tanaka<span class="email-sm">yuki.t@gmail.com</span></div><div>Garden Bung.</div><div>Jun 1&ndash;5</div><div>&#3647;12,800</div><div><span class="badge-sm badge-pending">Pending</span></div></div>
+              <div class="admin-a-row"><div class="ref">VOA-2N5W</div><div>Sophie Laurent<span class="email-sm">sophie@outlook.fr</span></div><div>Shared</div><div>May 15&ndash;22</div><div>&#3647;8,400</div><div><span class="badge-sm badge-confirmed">Confirmed</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flavor-label">B &mdash; Clean &amp; Minimal</div>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">voasis.co/admin</div>
+        </div>
+        <div class="browser-body">
+          <div class="admin-b">
+            <div class="admin-b-header"><h3>Admin</h3></div>
+            <div class="admin-b-stats">
+              <div class="admin-b-stat"><div class="val">24</div><div class="lbl">Bookings</div></div>
+              <div class="admin-b-stat"><div class="val">&#3647;186k</div><div class="lbl">Revenue</div></div>
+              <div class="admin-b-stat"><div class="val">3</div><div class="lbl">Pending</div></div>
+              <div class="admin-b-stat"><div class="val">2</div><div class="lbl">Arrivals</div></div>
+            </div>
+            <div class="admin-b-table">
+              <div class="admin-b-row head"><div>Ref</div><div>Guest</div><div>Room</div><div>Dates</div><div>Total</div><div>Status</div></div>
+              <div class="admin-b-row"><div class="ref">VOA-7X2K</div><div>Emma Chen<span class="email-sm">emma@email.com</span></div><div>Ocean Villa</div><div>May 15&ndash;22</div><div>&#3647;31,500</div><div><span class="badge-sm badge-confirmed-b">Confirmed</span></div></div>
+              <div class="admin-b-row"><div class="ref">VOA-9M3P</div><div>Marcus Weber<span class="email-sm">m.weber@mail.de</span></div><div>Treetop Suite</div><div>May 18&ndash;25</div><div>&#3647;47,600</div><div><span class="badge-sm badge-confirmed-b">Confirmed</span></div></div>
+              <div class="admin-b-row"><div class="ref">VOA-4R8L</div><div>Yuki Tanaka<span class="email-sm">yuki.t@gmail.com</span></div><div>Garden Bung.</div><div>Jun 1&ndash;5</div><div>&#3647;12,800</div><div><span class="badge-sm badge-pending-b">Pending</span></div></div>
+              <div class="admin-b-row"><div class="ref">VOA-2N5W</div><div>Sophie Laurent<span class="email-sm">sophie@outlook.fr</span></div><div>Shared</div><div>May 15&ndash;22</div><div>&#3647;8,400</div><div><span class="badge-sm badge-confirmed-b">Confirmed</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CLOSING ========== -->
+  <section class="page closing">
+    <h2>What's possible</h2>
+    <p>These are just starting points. Every module can be tailored to fit exactly how you want VOASIS to look and feel.</p>
+
+    <ul class="closing-bullets">
+      <li><span class="dot"></span>Makes it easier to organize bookings and manage guests</li>
+      <li><span class="dot"></span>Retreats become discoverable and bookable 24/7</li>
+      <li><span class="dot"></span>Instructors can find and apply to host with you</li>
+      <li><span class="dot"></span>One dashboard to see everything at a glance</li>
+      <li><span class="dot"></span>Built to grow with the business</li>
+    </ul>
+
+    <p>Pick what resonates, mix styles, or go a completely different direction. This is your platform.</p>
+
+    <div class="closing-note">Christian Soglo &bull; 2026</div>
+  </section>
+
+</body>
+</html>
